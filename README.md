@@ -2,7 +2,7 @@
 
 
 
-<img width="1672" height="941" alt="Workflow" src="https://github.com/user-attachments/assets/2c635b3d-f7c3-4a53-aec4-263ad07e9953" />
+<img width="1672" height="705" alt="Workflow" src="https://github.com/user-attachments/assets/c0b5eb57-d2b7-45e8-9dc3-4620e37271e4" />
 
 
 Holmes is a VS Code / Cursor-compatible extension that reviews AI-assisted code changes against user stories, business requirements, technical requirements, and acceptance criteria. It identifies requirement mismatches, missing tests, documentation gaps, and recurring AI-generated coding errors.
