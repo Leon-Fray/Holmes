@@ -1,0 +1,48 @@
+{
+  "folders": [
+    {
+      "name": "Holmes Extension",
+      "path": "extension"
+    },
+    {
+      "name": "Holmes Backend",
+      "path": "backend"
+    }
+  ],
+  "settings": {},
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "Run Holmes Extension",
+        "type": "extensionHost",
+        "request": "launch",
+        "args": [
+          "--extensionDevelopmentPath=${workspaceFolder:Holmes Extension}"
+        ],
+        "outFiles": [
+          "${workspaceFolder:Holmes Extension}/dist/**/*.js"
+        ],
+        "preLaunchTask": "compile-extension"
+      }
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "compile-extension",
+        "type": "shell",
+        "command": "npm run compile",
+        "options": {
+          "cwd": "${workspaceFolder:Holmes Extension}"
+        },
+        "group": {
+          "kind": "build",
+          "isDefault": true
+        },
+        "problemMatcher": []
+      }
+    ]
+  }
+}

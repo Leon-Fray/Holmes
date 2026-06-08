@@ -1,0 +1,147 @@
+{
+  "name": "holmes",
+  "displayName": "Holmes",
+  "description": "AI-assisted SDLC quality review — compare code against user stories, acceptance criteria, and technical requirements.",
+  "version": "0.1.0",
+  "publisher": "holmes",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Testing"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "holmes.openPanel",
+        "title": "Holmes: Open Panel"
+      },
+      {
+        "command": "holmes.reviewCurrentFile",
+        "title": "Holmes: Review Current File"
+      },
+      {
+        "command": "holmes.reviewSelectedCode",
+        "title": "Holmes: Review Selected Code"
+      },
+      {
+        "command": "holmes.reviewGitDiff",
+        "title": "Holmes: Review Git Diff"
+      },
+      {
+        "command": "holmes.configureApiKey",
+        "title": "Holmes: Configure API Key"
+      },
+      {
+        "command": "holmes.selectLlmProvider",
+        "title": "Holmes: Select LLM Provider"
+      },
+      {
+        "command": "holmes.configureJira",
+        "title": "Holmes: Configure Jira"
+      },
+      {
+        "command": "holmes.importJiraTicket",
+        "title": "Holmes: Import Jira Ticket"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "holmes",
+          "title": "Holmes",
+          "icon": "media/holmes-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "holmes": [
+        {
+          "type": "webview",
+          "id": "holmes.panel",
+          "name": "Holmes"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Holmes",
+      "properties": {
+        "holmes.llmProvider": {
+          "type": "string",
+          "enum": [
+            "openai",
+            "deepseek",
+            "custom"
+          ],
+          "default": "openai",
+          "enumDescriptions": [
+            "OpenAI (api.openai.com, gpt-4o-mini)",
+            "DeepSeek (api.deepseek.com, deepseek-chat)",
+            "Custom provider — uses holmes.apiBaseUrl and holmes.model"
+          ],
+          "description": "LLM provider for direct extension reviews. Ignored when holmes.backendUrl is set."
+        },
+        "holmes.apiBaseUrl": {
+          "type": "string",
+          "default": "https://api.openai.com/v1",
+          "description": "API base URL when holmes.llmProvider is custom."
+        },
+        "holmes.model": {
+          "type": "string",
+          "default": "gpt-4o-mini",
+          "description": "Model name when holmes.llmProvider is custom."
+        },
+        "holmes.useMockWhenNoKey": {
+          "type": "boolean",
+          "default": true,
+          "description": "Return mock review results when no API key is configured."
+        },
+        "holmes.backendUrl": {
+          "type": "string",
+          "default": "",
+          "description": "Holmes backend URL (e.g. http://localhost:3847). When set, reviews are sent to the backend API instead of calling the LLM directly."
+        },
+        "holmes.backendApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Optional API key for Holmes backend authentication (HOLMES_API_KEY)."
+        },
+        "holmes.jira.baseUrl": {
+          "type": "string",
+          "default": "",
+          "description": "Jira Cloud site URL (e.g. https://yourorg.atlassian.net)."
+        },
+        "holmes.jira.email": {
+          "type": "string",
+          "default": "",
+          "description": "Atlassian account email for Jira API authentication."
+        },
+        "holmes.jira.acceptanceCriteriaField": {
+          "type": "string",
+          "default": "",
+          "description": "Optional Jira custom field ID for acceptance criteria (e.g. customfield_10016)."
+        },
+        "holmes.jira.technicalRequirementsField": {
+          "type": "string",
+          "default": "",
+          "description": "Optional Jira custom field ID for technical requirements."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.21.5",
+    "typescript": "^5.4.5"
+  }
+}

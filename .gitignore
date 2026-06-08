@@ -1,0 +1,12 @@
+node_modules/
+dist/
+out/
+*.vsix
+.env
+.env.*
+.holmes/
+backend/.holmes-data/
+backend/dist/
+*.log
+.DS_Store
+Thumbs.db

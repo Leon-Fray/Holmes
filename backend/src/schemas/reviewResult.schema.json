@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "HolmesReviewResult",
+  "type": "object",
+  "required": [
+    "alignmentScore",
+    "confidence",
+    "coveredRequirements",
+    "missingRequirements",
+    "documentationGaps",
+    "suggestedTests",
+    "aiErrorCategories",
+    "riskLevel",
+    "summary",
+    "recommendedStatus"
+  ],
+  "properties": {
+    "alignmentScore": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["High", "Medium", "Low"]
+    },
+    "coveredRequirements": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "missingRequirements": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "documentationGaps": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "suggestedTests": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "aiErrorCategories": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "riskLevel": {
+      "type": "string",
+      "enum": ["Low", "Medium", "High"]
+    },
+    "summary": {
+      "type": "string"
+    },
+    "recommendedStatus": {
+      "type": "string",
+      "enum": [
+        "Likely Ready for Review",
+        "Needs Human Review",
+        "Needs Revision"
+      ]
+    }
+  },
+  "additionalProperties": false
+}
